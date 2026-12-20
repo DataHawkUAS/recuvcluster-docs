@@ -39,6 +39,11 @@ graph LR
 When you log in to either machine you start in `/home/identikey/`. Your home directory is private: other users
 can't see, open, or change anything in it.
 
+!!! warning "recuvzephyr home directories are not protected against disk failure"
+    On recuvzephyr, `/home` is spread across several disks with no redundancy and no backup. If one disk fails,
+    everything in `/home` on recuvzephyr may be lost. Treat it as space for testing only, and keep anything
+    important on recuvmonsoon or in your [backup folder](#personal-backup-folder-homerecuvbackupidentikey).
+
 ### Disk quotas
 
 Each user has a disk quota on recuvmonsoon (1 TB by default) and recuvzephyr (256 GB). If you need more space,

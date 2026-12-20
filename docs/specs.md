@@ -20,7 +20,7 @@
 | GPU | NVIDIA Quadro P5000, 16 GB GDDR5X |
 | Motherboard | ASUS ROG Maximus XI Hero |
 | System disk | Samsung 990 Pro SSD, 4 TB (`/` and software installs only) |
-| Data storage | ~4 TB volume mounted at `/home`, shared by all users |
+| Data storage | ~4 TB volume mounted at `/home`, shared by all users (no redundancy; see [Directories & storage](storage.md#home-directory)) |
 
 ## recuvbackup — backup NAS
 
