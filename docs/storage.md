@@ -1,0 +1,100 @@
+# Directories & storage
+
+| Location | Available on | Quota | Who can see what |
+|---|---|---|---|
+| `/home/identikey/` | monsoon, zephyr | 1 TB by default on monsoon; 256 GB on zephyr | Private to you |
+| `/home/RECUVARCHIVES/` | monsoon only | Counts toward your monsoon quota | Everyone can add; only you can change or delete your own files |
+| `/home/recuvbackup/identikey/` | monsoon, zephyr (and your own computer) | 250 GB | Private to you |
+| `/home/recuvbackup/Public/` | monsoon, zephyr | — | Everyone; **periodically cleaned out** |
+| `/database/` | monsoon, zephyr | — | Everyone |
+| `/opt/` | monsoon, zephyr | — | Installed software (read-only for users) |
+
+```mermaid
+graph LR
+    subgraph monsoon["recuvmonsoon"]
+        mh["/home/identikey/"]
+        mb["/home/recuvbackup/identikey/"]
+        mp["/home/recuvbackup/Public/"]
+        ma["/home/RECUVARCHIVES/"]
+        md["/database/"]
+    end
+    subgraph nas["recuvbackup (NAS)"]
+        nb["identikey/ (private)"]
+        np["Public/"]
+    end
+    subgraph zephyr["recuvzephyr"]
+        zh["/home/identikey/"]
+        zb["/home/recuvbackup/identikey/"]
+        zp["/home/recuvbackup/Public/"]
+        zd["/database/"]
+    end
+    mh <--> mb
+    zh <--> zb
+    mb <--> nb <--> zb
+    mp <--> np <--> zp
+```
+
+## Home directory
+
+When you log in to either machine you start in `/home/identikey/`. Your home directory is private: other users
+can't see, open, or change anything in it.
+
+### Disk quotas
+
+Each user has a disk quota on recuvmonsoon (1 TB by default) and recuvzephyr (256 GB). If you need more space,
+ask in the **Argrow-LawrenceHPC** Slack channel. To check your quota and current usage:
+
+```bash
+quota -s
+```
+
+On both machines each quota has two levels:
+
+- **Soft limit:** you may go over it for up to **7 days** (the grace period).
+- **Hard limit:** you can never go over it. Once you reach it, or the grace period runs out while you're over the
+  soft limit, you can't write any new data until you delete some.
+
+!!! tip
+    If a job suddenly fails with "Disk quota exceeded", run `quota -s`. Your grace period may have run out.
+
+## Data archive: `/home/RECUVARCHIVES/`
+
+The archive uses recuvmonsoon's large storage and exists only on that machine. Every user can add to it, and can
+change or delete only what they added. Files in the archive count toward your recuvmonsoon disk quota.
+
+!!! warning
+    Don't give other users access to your archive folders or files. This protects the archive from accidental data loss.
+
+## Personal backup folder: `/home/recuvbackup/identikey/`
+
+Each user has a private, password-protected folder on the recuvbackup NAS with a 250 GB quota. It is mounted on
+**both** machines, so it's also the easiest way to move files between recuvmonsoon and recuvzephyr, with no need for
+`sftp`.
+
+- **On recuvmonsoon or recuvzephyr:** no password needed. You're given access to your own folder automatically when you log in.
+- **On your own computer** (while on the CU network): mount the folder over Samba (SMB) and enter your folder's password.
+  Your password is stored in the hidden file `/home/identikey/.smbcredentials`.
+
+### Cloud access
+
+You can also reach your backup folder through MyCloud. New users receive an invite from `noreply@mycloud.com` to
+create an account; after that, use the MyCloud mobile app or [mycloud.com](https://www.mycloud.com).
+
+## Shared folders
+
+### `/home/recuvbackup/Public/`
+
+A shared folder on the NAS, mounted on both machines, for sharing files with other users.
+
+!!! danger "Never store critical data here"
+    Every file in this folder can be read by every user (you can't limit access to specific people), and the folder
+    is cleaned out periodically.
+
+### `/database/`
+
+A shared folder on each machine for files that everyone uses. If several people work with the same dataset,
+keep one copy here instead of each person making their own.
+
+## Software: `/opt/`
+
+All software is installed in `/opt/` on both machines. See [Software](software.md).

@@ -1,0 +1,11 @@
+# Source material (kept local, not committed)
+RECUVClusterReadme.pdf
+
+# Local-only project notes for Claude (never published)
+CLAUDE.md
+memory.md
+
+# Build output and local Python environment
+site/
+.venv/
+__pycache__/
