@@ -34,5 +34,5 @@ recuvmonsoon.
 
 **recuvbackup** is set up to hold user backups of critical data.
 
-All users get adequate storage on both machines. If you need more, ask for it (see [Getting help](index.md#getting-help)).
+All users get adequate storage on both machines. If you need more, ask for it (see [Contact & support](contact.md)).
 The directory layout (see [Directories & storage](storage.md)) is designed to make transfers between the machines easy.

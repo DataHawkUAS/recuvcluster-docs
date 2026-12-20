@@ -47,7 +47,7 @@ can't see, open, or change anything in it.
 ### Disk quotas
 
 Each user has a disk quota on recuvmonsoon (1 TB by default) and recuvzephyr (256 GB). If you need more space,
-ask in the **Argrow-LawrenceHPC** Slack channel. To check your quota and current usage:
+see [Contact & support](contact.md). To check your quota and current usage:
 
 ```bash
 quota -s

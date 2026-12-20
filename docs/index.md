@@ -16,4 +16,5 @@ The RECUV server cluster serves the data-archival and modest-sized computing nee
 
 ## Getting help
 
-Requests for new software, more storage, or anything else: post in the **Argrow-LawrenceHPC** Slack channel.
+For general questions, and for requests such as new software or more storage, message **Abhiram Doddi** in the
+**Argrow-LawrenceHPC** Slack workspace. See [Contact & support](contact.md) for details.
