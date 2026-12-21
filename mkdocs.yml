@@ -3,7 +3,7 @@ site_author: Abhiram Doddi
 site_description: User guide for the RECUV server cluster (recuvmonsoon, recuvzephyr, recuvbackup)
 site_url: https://datahawkuas.github.io/recuvcluster-docs/
 
-copyright: Maintained by Abhiram Doddi, RECUV, University of Colorado Boulder &middot; <a href="https://datahawkuas.github.io/recuvcluster-docs/contact/">Contact</a>
+copyright: Maintained by Abhiram Doddi, RECUV, University of Colorado Boulder &middot; <a href="https://datahawkuas.github.io/recuvcluster-docs/contact/">Contact</a> &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 
 theme:
   name: material

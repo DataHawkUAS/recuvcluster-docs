@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use or refer to this documentation, please cite it as below."
+title: "RECUV Server Cluster: User Documentation"
+type: software
+authors:
+  - family-names: Doddi
+    given-names: Abhiram
+    affiliation: University of Colorado Boulder
+  - family-names: Lawrence
+    given-names: Dale
+    affiliation: University of Colorado Boulder
+  - family-names: Argrow
+    given-names: Brian
+    affiliation: University of Colorado Boulder
+license: CC-BY-4.0
+url: "https://datahawkuas.github.io/recuvcluster-docs/"
+repository-code: "https://github.com/DataHawkUAS/recuvcluster-docs"
+keywords:
+  - high-performance computing
+  - Slurm
+  - research computing
+  - user documentation

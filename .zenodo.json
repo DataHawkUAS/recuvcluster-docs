@@ -1,0 +1,30 @@
+{
+  "title": "RECUV Server Cluster: User Documentation",
+  "upload_type": "publication",
+  "publication_type": "softwaredocumentation",
+  "description": "<p>User documentation for the RECUV server cluster at the University of Colorado Boulder: logging in, storage and directories, backups, the data archive, running jobs with Slurm, available software, and leaving the lab. The documentation is published as a website at <a href=\"https://datahawkuas.github.io/recuvcluster-docs/\">https://datahawkuas.github.io/recuvcluster-docs/</a>.</p>",
+  "creators": [
+    {
+      "name": "Doddi, Abhiram",
+      "affiliation": "University of Colorado Boulder"
+    },
+    {
+      "name": "Lawrence, Dale",
+      "affiliation": "University of Colorado Boulder"
+    },
+    {
+      "name": "Argrow, Brian",
+      "affiliation": "University of Colorado Boulder"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "high-performance computing",
+    "HPC",
+    "Slurm",
+    "research computing",
+    "user documentation",
+    "RECUV"
+  ]
+}
