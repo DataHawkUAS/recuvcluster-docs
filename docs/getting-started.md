@@ -17,6 +17,8 @@ are a normal part of learning, so explore, experiment, and ask questions, while 
   on recuvmonsoon is affected.
 - **Your files are yours.** Your home directory is private. Other users can't see, change, or delete your files,
   and you can't accidentally delete theirs.
+- **Every job stays in its own lane.** Slurm gives each job only the CPUs, memory, and GPU it asked for. If your
+  job misbehaves (say, it uses far too much memory), Slurm stops *your* job, and everyone else's keeps running.
 - **A failed job is a lesson, not a disaster.** If a job fails, Slurm stops it and writes an output file telling you
   what happened. Read it, fix your script, and submit it again. Every HPC user does this all the time.
 - **Help is available.** If you're stuck, ask (see [Getting help](#getting-help)).

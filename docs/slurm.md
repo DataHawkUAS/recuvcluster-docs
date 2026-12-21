@@ -15,7 +15,7 @@ the machine you submit it from, so log in to the machine you want to use.
 | Machine | Queue | Intended use | Max run time per job | Per-user limits |
 |---|---|---|---|---|
 | recuvzephyr | `debug` | **Training wheels.** Learning Slurm, testing and debugging your scripts, and small trial runs before you scale up | 12 hours | None |
-| recuvmonsoon | `main` | **Production.** Your full-size, computationally intensive runs, once they work on recuvzephyr | 3 days | 96 CPU cores and 768 GB memory |
+| recuvmonsoon | `main` | **Production.** Your full-size, computationally intensive runs, once they work on recuvzephyr | 3 days (1 day with the `cfd` QoS) | 96 CPU cores and 768 GB memory (more with the `cfd` QoS) |
 
 Both queues are the default on their machine, so `--partition` is optional. It's still good practice to include it,
 so you can tell at a glance where a script is meant to run.
@@ -25,17 +25,42 @@ wait in the queue until your other jobs finish.
 
 ### QoS: where recuvmonsoon's limits come from
 
-On recuvmonsoon, the limits above are set by a **QoS** (quality of service) attached to your account, not by the
-queue itself. Most users have the `main` QoS, and it's used automatically. Some projects are given other QoS with
-different limits. If you have one, add it to your job script:
+On recuvmonsoon, the limits on your jobs are set by a **QoS** (quality of service) attached to your account, not by
+the queue itself. There are three QoS on the `main` queue:
 
-```bash
-#SBATCH --qos=<name>
-```
+| QoS | For | Max time per job | CPU and memory limits | Who can use it |
+|---|---|---|---|---|
+| `main` | Everyday production runs | 3 days | **Per user:** 96 cores and 768 GB across all your running jobs | Everyone. It's the default, used automatically |
+| `cfd` | Large runs, such as CFD simulations, that need a bigger share of the machine | 1 day | **Per job:** up to 128 cores and 1,000 GB (the whole machine) | Users who need it. [Ask to be added](#getting-access-to-the-cfd-qos) |
+| `unlimited` | Admin testing | None | None | **Admins only.** Not available to users |
+
+`main` suits most work. `cfd` trades a shorter time limit (1 day) for a much bigger slice of the machine, so that
+large simulations, which are possible on recuvmonsoon though it isn't a big HPC system, can run in reasonable time.
 
 !!! note "Why does `sinfo` say the time limit is *infinite*?"
     `sinfo` shows the queue's own limit, which isn't used on recuvmonsoon. Your real limit comes from your QoS
-    (3 days for `main`).
+    (3 days for `main`, 1 day for `cfd`).
+
+#### Using the `cfd` QoS
+
+Once you've been added, ask for it in your job script. Without this line, your job uses `main`:
+
+```bash
+#SBATCH --qos=cfd
+#SBATCH --time=1-00:00:00       # at most 1 day
+#SBATCH --ntasks=128            # up to the whole machine
+#SBATCH --mem=900G
+```
+
+A job that asks for most of the machine waits until that much is free, and while it runs, other users' jobs wait.
+As with any big run, **post a note in `#general` on Slack before you submit** (see
+[Sharing the machine](#sharing-the-machine-when-its-busy)).
+
+#### Getting access to the `cfd` QoS
+
+Any user can ask. Send a short note via [Contact & support](contact.md) saying what you're running and roughly
+how many cores, how much memory, and how long it needs. The `unlimited` QoS is reserved for admin testing and isn't
+granted to users.
 
 ### Check which queues and QoS you can use
 
@@ -45,15 +70,29 @@ On either machine, list the queues:
 sinfo -s
 ```
 
-On **recuvmonsoon**, see which QoS your account has, and the limits of each:
+On **recuvmonsoon**, see which QoS you have. The `QOS` column lists every QoS you can use; `Def QOS` is the one your
+jobs get when you don't ask:
 
 ```bash
-sacctmgr show assoc where user=$USER format=Partition,QOS%30,DefaultQOS
-sacctmgr show qos format=Name,MaxWall,MaxTRESPU%25
+sacctmgr show assoc where user=$USER format=User,QOS%30,DefaultQOS
 ```
 
-In the first command's output, an empty `Partition` column means you can use every queue. `DefaultQOS` is what
-your jobs get when you don't ask for one.
+See the limits of each QoS (`MaxTRESPU` is per user, `MaxTRES` is per job):
+
+```bash
+sacctmgr show qos format=Name,MaxWall,MaxTRESPU%25,MaxTRES%25
+```
+
+The list also shows `normal`, Slurm's built-in QoS. It isn't used on recuvmonsoon, so you can ignore it.
+
+Check whether a particular QoS would accept a job, without actually submitting anything:
+
+```bash
+sbatch --test-only --qos=cfd --time=1 --wrap=hostname
+```
+
+If you have access, this prints when the job *would* start. If you don't, it prints
+`Invalid qos specification`.
 
 On **recuvzephyr** there are no QoS or per-user limits, and every user can use the `debug` queue.
 
@@ -113,6 +152,30 @@ Use the standard Slurm options for CPUs, memory, and time. To use the GPU, add:
 ```bash
 --gres=gpu:1
 ```
+
+### Your job gets exactly what it asks for
+
+On both machines, Slurm keeps each job inside the resources it requested. This protects your job from others,
+and everyone else's from yours:
+
+| Resource | What happens |
+|---|---|
+| **CPUs** | Your job can only use the cores it asked for (`--ntasks` × `--cpus-per-task`). A program that starts more threads than that runs them on the same cores, so it's slower, but it doesn't affect anyone else. |
+| **Memory** | If your job uses more than it asked for (`--mem`), Slurm stops it with the state `OUT_OF_MEMORY`. If you don't set `--mem`, your job gets **7.8 GB per CPU** it requested. |
+| **GPU** | Only jobs that request `--gres=gpu:1` can see or use the GPU. |
+
+### Find out what your job really used
+
+After a job finishes on recuvmonsoon, check its peak memory use (`MaxRSS`) and run time:
+
+```bash
+sacct -j <jobid> --format=JobID,JobName,ReqMem,MaxRSS,Elapsed,State
+```
+
+`MaxRSS` appears on the lines for your job's steps (for example `12345.batch` or `12345.0`). Use it to set `--mem`
+for your next run: add a safety margin of about 20%. While a job is running, `sstat -j <jobid>` shows its current
+usage. (recuvzephyr doesn't keep a job history, so `sacct` isn't available there. Use `sstat` while the job
+runs.)
 
 ### Interactive example
 

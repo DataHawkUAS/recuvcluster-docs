@@ -54,9 +54,41 @@ Can't find your answer here? See [Contact & support](contact.md).
     [Sharing the machine when it's busy](slurm.md#sharing-the-machine-when-its-busy).
 
 ??? question "My job asked for more than 96 cores or 768 GB, and it never starts"
-    A single job on recuvmonsoon can't use more than the per-user limit of **96 cores and 768 GB of memory**, so a
-    job that asks for more waits forever. Cancel it with `scancel <jobid>`, and resubmit it with smaller
-    `--ntasks`, `--cpus-per-task`, or `--mem` values.
+    With the default `main` QoS, a job on recuvmonsoon can't use more than the per-user limit of **96 cores and
+    768 GB of memory**, so a job that asks for more waits forever. Cancel it with `scancel <jobid>`, then either:
+
+    - resubmit it with smaller `--ntasks`, `--cpus-per-task`, or `--mem` values, or
+    - if you really need more (for example for a large CFD run), ask for access to the **`cfd` QoS**, which allows
+      up to 128 cores and 1,000 GB per job for up to 1 day. See [QoS](slurm.md#qos-where-recuvmonsoons-limits-come-from).
+
+??? question "My job ended with `OUT_OF_MEMORY` (or was *killed*)"
+    Your job used more memory than it asked for, so Slurm stopped it. Ask for more with `--mem` (for example
+    `--mem=32G`). If you didn't set `--mem`, your job got 7.8 GB per CPU.
+
+    To see how much it actually used (on recuvmonsoon):
+
+    ```bash
+    sacct -j <jobid> --format=JobID,ReqMem,MaxRSS,State
+    ```
+
+    Set `--mem` about 20% above the largest `MaxRSS`. See
+    [Your job gets exactly what it asks for](slurm.md#your-job-gets-exactly-what-it-asks-for).
+
+??? question "My multi-threaded program runs slower than on my laptop"
+    Your job can only use the cores it requested. If your program starts 16 threads but you asked for 1 CPU, all 16
+    share one core. Request the cores your program uses, for example `--cpus-per-task=16`. Many programs need to be
+    told how many threads to use, for example `export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK`.
+
+??? question "Which queues and QoS can I use?"
+    On recuvmonsoon:
+
+    ```bash
+    sacctmgr show assoc where user=$USER format=User,QOS%30,DefaultQOS
+    ```
+
+    The `QOS` column lists every QoS you can use. Most users have `main`. To use more of the machine for big runs,
+    ask for access to `cfd`. See [Check which queues and QoS you can use](slurm.md#check-which-queues-and-qos-you-can-use).
+    recuvzephyr has a single `debug` queue that everyone can use.
 
 ??? question "My job ended with `TIMEOUT`"
     It hit its time limit (`--time`). Ask for more time, up to **12 hours** on recuvzephyr and **3 days** on

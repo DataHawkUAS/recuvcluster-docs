@@ -5,7 +5,7 @@
 | `/home/identikey/` | monsoon, zephyr | 1 TB by default on monsoon; 256 GB on zephyr | Private to you |
 | `/home/RECUVARCHIVES/` | monsoon only | Counts toward your monsoon quota | Everyone can add; only you can change or delete your own files |
 | `/home/recuvbackup/identikey/` | monsoon, zephyr (and your own computer) | 250 GB | Private to you |
-| `/home/recuvbackup/Public/` | monsoon, zephyr | — | Everyone; **periodically cleaned out** |
+| `/home/recuvbackup/Public/` | monsoon, zephyr | — | Everyone can read, add, change, and delete; **periodically cleaned out** |
 | `/database/` | monsoon, zephyr (separate copies) | — | Project folders: project members only. Reference data: everyone can read |
 | `/opt/` | monsoon, zephyr | — | Installed software (read-only for users) |
 
@@ -96,11 +96,13 @@ create an account; after that, use the MyCloud mobile app or [mycloud.com](https
 
 ### `/home/recuvbackup/Public/`
 
-A shared folder on the NAS, mounted on both machines, for sharing files with other users.
+A shared drop box on the NAS, mounted on both machines, for quickly passing files to other users. It's the same
+folder on both machines, so it's also a quick way to move a file between recuvmonsoon and recuvzephyr.
 
 !!! danger "Never store critical data here"
-    Every file in this folder can be read by every user (you can't limit access to specific people), and the folder
-    is cleaned out periodically.
+    **Every user can read, change, and delete every file** in this folder (you can't limit access to specific
+    people), and the folder is cleaned out periodically. Copy what you need out of it, and keep the original
+    somewhere safe.
 
 ### `/database/`: shared project space
 

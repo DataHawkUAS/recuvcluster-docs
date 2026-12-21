@@ -176,7 +176,8 @@ starccm+ -machinefile machinefile -np $SLURM_NTASKS \
          -batch run -load "$SIMFILE"
 ```
 
-Submit it with `sbatch starccm.sh`. Use `-batch mesh,run` instead of `-batch run` if the job should also build the
+Submit it with `sbatch starccm.sh`. For large simulations that need more than 96 cores or 768 GB, ask for access to
+the [`cfd` QoS](slurm.md#qos-where-recuvmonsoons-limits-come-from) and add `#SBATCH --qos=cfd` (1-day limit). Use `-batch mesh,run` instead of `-batch run` if the job should also build the
 mesh. Test on recuvzephyr first, using `--partition=debug`, fewer cores, and a short `--time`.
 
 ### Using the graphical interface
