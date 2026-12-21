@@ -6,7 +6,7 @@
 | `/home/RECUVARCHIVES/` | monsoon only | Counts toward your monsoon quota | Everyone can add; only you can change or delete your own files |
 | `/home/recuvbackup/identikey/` | monsoon, zephyr (and your own computer) | 250 GB | Private to you |
 | `/home/recuvbackup/Public/` | monsoon, zephyr | — | Everyone; **periodically cleaned out** |
-| `/database/` | monsoon, zephyr | — | Everyone |
+| `/database/` | monsoon, zephyr (separate copies) | — | Project folders: project members only. Reference data: everyone can read |
 | `/opt/` | monsoon, zephyr | — | Installed software (read-only for users) |
 
 ```mermaid
@@ -102,10 +102,56 @@ A shared folder on the NAS, mounted on both machines, for sharing files with oth
     Every file in this folder can be read by every user (you can't limit access to specific people), and the folder
     is cleaned out periodically.
 
-### `/database/`
+### `/database/`: shared project space
 
-A shared folder on each machine for files that everyone uses. If several people work with the same dataset,
-keep one copy here instead of each person making their own.
+`/database/` is where users **share data for group projects**. If two or more people work on a common project or
+dataset, keep one copy here, in a project folder that only the project members can use, instead of each person
+making their own copy.
+
+It also holds shared reference data that the admins maintain for everyone to read, such as the WRF geography data
+(`/database/WPS_GEOG`) and MPAS static data and meshes (`/database/mpas_static`, `/database/MPAS_Meshes`).
+
+!!! note "Each machine has its own `/database/`"
+    recuvmonsoon and recuvzephyr each have a separate `/database/` folder. Files you put in one don't appear in the
+    other. Copy what you need to each machine, for example a small test sample on recuvzephyr.
+
+#### Getting a project folder
+
+1. **Ask for a project group.** Send the following via [Contact & support](contact.md):
+    - a short project name (for example `windfarm`)
+    - the IdentiKeys of everyone on the project
+    - which machines you need it on (recuvmonsoon, recuvzephyr, or both)
+    - roughly how much data you expect
+2. **The admin sets it up.** You'll get a project group and a folder, `/database/<project>/`, that only project
+   members can open.
+3. **Log out and log back in.** New group memberships only take effect when you log in. Check with:
+
+    ```bash
+    groups            # your project group should be listed
+    ```
+
+#### Working in a project folder
+
+So that your teammates can read and change the files you create, add this line to the end of your `~/.bashrc`, then
+log out and back in:
+
+```bash
+umask 002
+```
+
+New files and folders you create are then writable by your project group. (Your home directory stays private: it's
+protected by its own permissions.)
+
+Files you **copy or move in** from elsewhere keep their old group and permissions. Fix them with:
+
+```bash
+chgrp -R <project> /database/<project>/my_files
+chmod -R g+rwX /database/<project>/my_files
+```
+
+!!! tip
+    Keep everything inside your project folder. Don't put files directly in `/database/`. When a project ends, let
+    the admin know so the folder can be archived or removed.
 
 ## Software: `/opt/`
 

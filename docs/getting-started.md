@@ -171,8 +171,8 @@ See [Sharing the machine when it's busy](slurm.md#sharing-the-machine-when-its-b
 - **Ask for what you need.** Requesting realistic CPUs, memory, and time often gets your job started sooner (see
   [Job priority](slurm.md#job-priority)).
 - **Start small, then scale up.** A 5-minute test on recuvzephyr can save a failed 3-day run on recuvmonsoon.
-- **Keep shared spaces tidy.** Delete files you no longer need, and use `/database/` for datasets that several
-  people use, instead of making copies.
+- **Keep shared spaces tidy.** Delete files you no longer need, and ask for a project folder in `/database/` for
+  data your group shares, instead of making copies.
 - **Back up what matters.** Keep important results in your backup folder.
 
 ## Where to go next

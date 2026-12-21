@@ -4,6 +4,7 @@ RECUVClusterReadme.pdf
 # Local-only project notes for Claude (never published)
 CLAUDE.md
 memory.md
+admin-checklist.md
 
 # Build output and local Python environment
 site/

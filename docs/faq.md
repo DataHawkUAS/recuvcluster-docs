@@ -132,10 +132,16 @@ Can't find your answer here? See [Contact & support](contact.md).
 
     You may be over your **soft** limit and past the 7-day grace period, or at your **hard** limit (see the
     question above for how to read the output). If the error
-    comes from your backup folder, check it with `df -h /home/recuvbackup/$USER`. Delete or move
-    files you don't need, for example to your backup folder or `/home/RECUVARCHIVES/` (which also counts toward
-    your recuvmonsoon quota). If you need more space, ask via [Contact & support](contact.md). See
+    comes from your backup folder, check it with `df -h /home/recuvbackup/$USER`. Delete files
+    you don't need, or move them to your backup folder. (Moving files to `/home/RECUVARCHIVES/` doesn't help: it
+    counts toward the same quota.) If you need more space, ask via [Contact & support](contact.md). See
     [Disk quotas](storage.md#disk-quotas).
+
+??? question "How do I share files with my teammates?"
+    Ask for a **project group and folder** in `/database/`: send the project name, your teammates' IdentiKeys, and
+    the machines you need via [Contact & support](contact.md). Then set `umask 002` in your `~/.bashrc` so the files
+    you create are shared with the group. See
+    [`/database/`: shared project space](storage.md#database-shared-project-space).
 
 ??? question "Where should I keep my data?"
     | What | Where |
@@ -143,10 +149,17 @@ Can't find your answer here? See [Contact & support](contact.md).
     | Working files and job output | Your home directory |
     | Finished data to keep long-term | `/home/RECUVARCHIVES/` (recuvmonsoon) |
     | Copies of critical files | Your backup folder, `/home/recuvbackup/identikey/` |
-    | Datasets several people use | `/database/` |
+    | Data for a group project | A project folder in `/database/` (ask for one) |
     | Quick file sharing (temporary) | `/home/recuvbackup/Public/`, which is cleaned out periodically |
 
     See [Directories & storage](storage.md).
+
+## Leaving the lab
+
+??? question "I'm leaving the lab. What happens to my account and files?"
+    Tell the admin **at least 2 weeks** before you leave. Your account and all your files are deleted on your
+    departure date, with no grace period, so archive your data in `/home/RECUVARCHIVES/` or hand it over to a lab
+    member before then. See [Leaving the lab](leaving.md).
 
 ## Software
 

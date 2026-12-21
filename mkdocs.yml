@@ -35,6 +35,8 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -50,5 +52,6 @@ nav:
   - Directories & storage: storage.md
   - Running jobs (Slurm): slurm.md
   - Software: software.md
+  - Leaving the lab: leaving.md
   - FAQ & troubleshooting: faq.md
   - Contact & support: contact.md
