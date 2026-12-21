@@ -28,9 +28,10 @@ graph LR
 compute: 1 TB of memory, 128 CPU cores, and a GPU. Jobs are limited to 3 days of run time, so that
 queued jobs don't wait too long for resources.
 
-**recuvzephyr** has much more limited memory, CPU, and GPU, and is meant for test jobs only. It runs the same
-operating system and mostly the same software as recuvmonsoon (see [Software](software.md) for the differences), so
-use it as a test environment before submitting production jobs on recuvmonsoon.
+**recuvzephyr** is the **training-wheels machine**. It has much more limited memory, CPU, and GPU, and is meant for
+learning, testing, and debugging. It runs the same operating system and mostly the same software as recuvmonsoon
+(see [Software](software.md) for the differences). Get your job working on recuvzephyr's `debug` queue first, then
+submit the full-size run to recuvmonsoon's `main` queue. See [Getting started](getting-started.md) for this workflow.
 
 **recuvbackup** is set up to hold user backups of critical data.
 

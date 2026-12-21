@@ -1,6 +1,8 @@
 # RECUV Server Cluster
 
-The RECUV server cluster serves the data-archival and modest-sized computing needs of RECUV/IRISS personnel.
+The RECUV server cluster serves the data-archival and modest-sized computing needs of RECUV/IRISS personnel. It's
+also a place for graduate students to get **hands-on experience with high-performance computing**: you're
+encouraged to explore it, experiment, and learn by doing.
 
 | Machine | Role | Use it for |
 |---|---|---|
@@ -8,11 +10,9 @@ The RECUV server cluster serves the data-archival and modest-sized computing nee
 | **recuvzephyr** | Test workstation | Testing and debugging jobs (Slurm `debug` queue) |
 | **recuvbackup** | Network-attached storage (NAS) | Personal backups of critical data |
 
-## Quick start
-
-1. Connect to the CU network (on campus, or through the CU VPN).
-2. Log in with your IdentiKey: `ssh identikey@recuvmonsoon.int.colorado.edu`
-3. Try your job on **recuvzephyr** first, then submit the production run on **recuvmonsoon**.
+!!! tip "New here?"
+    Start with the **[Getting started](getting-started.md)** guide. It takes you from your first login to your first
+    job in about 15 minutes.
 
 ## Getting help
 
