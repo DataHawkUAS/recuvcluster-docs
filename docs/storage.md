@@ -6,7 +6,7 @@
 | `/home/RECUVARCHIVES/` | monsoon only | Counts toward your monsoon quota | Everyone can add; only you can change or delete your own files |
 | `/home/recuvbackup/identikey/` | monsoon, zephyr (and your own computer) | 250 GB | Private to you |
 | `/home/recuvbackup/Public/` | monsoon, zephyr | — | Everyone can read, add, change, and delete; **periodically cleaned out** |
-| `/database/` | monsoon, zephyr (separate copies) | — | Project folders: project members only. Reference data: everyone can read |
+| `/database/` | monsoon, zephyr (separate copies) | Project files count toward their owner's quota | Project folders: project members only. Reference data: everyone can read |
 | `/opt/` | monsoon, zephyr | — | Installed software (read-only for users) |
 
 ```mermaid
@@ -144,6 +144,9 @@ umask 002
 New files and folders you create are then writable by your project group. (Your home directory stays private: it's
 protected by its own permissions.)
 
+Files in a project folder count toward the [quota](#disk-quotas) of whoever owns them, usually the person who created
+them. If your project needs a lot of space, mention it when you ask for the folder, or ask for a quota increase later.
+
 Files you **copy or move in** from elsewhere keep their old group and permissions. Fix them with:
 
 ```bash
@@ -152,8 +155,8 @@ chmod -R g+rwX /database/<project>/my_files
 ```
 
 !!! tip
-    Keep everything inside your project folder. Don't put files directly in `/database/`. When a project ends, let
-    the admin know so the folder can be archived or removed.
+    Keep everything inside your project folder. (You can't create files directly in `/database/` itself.) When a
+    project ends, let the admin know so the folder can be archived or removed.
 
 ## Software: `/opt/`
 
