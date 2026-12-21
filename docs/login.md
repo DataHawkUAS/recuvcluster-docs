@@ -56,7 +56,7 @@ Prefer a graphical program? [WinSCP](https://winscp.net/) (Windows), [Cyberduck]
 Windows), and [FileZilla](https://filezilla-project.org/) (all systems) all work. Choose the **SFTP** protocol, and
 enter the hostname or IP address, your IdentiKey, and your password.
 
-!!! tip "Moving files between recuvmonsoon and recuvzephyr"
-    You don't need `sftp` for this. Your backup folder, `/home/recuvbackup/identikey/`, appears on both machines,
-    so copy files into it on one machine and they're available on the other. See
-    [Directories & storage](storage.md#personal-backup-folder-homerecuvbackupidentikey).
+!!! tip "Moving data between the machines, or to and from your backup folder"
+    Transfers that run **on the cluster** (recuvmonsoon ↔ recuvzephyr, or in and out of your backup folder) must be
+    submitted as Slurm jobs. See [Moving data](transfers.md) for step-by-step instructions, job scripts, and how
+    long a transfer takes.

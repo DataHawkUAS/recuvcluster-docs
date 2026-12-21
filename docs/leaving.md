@@ -65,7 +65,7 @@ Work through this before your last day.
 - [ ] **Add a `README.txt`** to your archive folder (see below).
 - [ ] **Hand over your files in `/database/` project folders.** Tell your teammates, and the admin, which files there
   are yours.
-- [ ] **Copy personal files** you want to keep to your own computer (see [Transferring files](login.md#transferring-files)).
+- [ ] **Copy personal files** you want to keep to your own computer (see [Moving data](transfers.md#your-computer-and-the-cluster)).
 - [ ] **Confirm with the admin** that you're done.
 
 ### Moving your data into the archive
@@ -79,10 +79,12 @@ mv ~/my_project "$ARCHIVE"/
 mv ~/thesis_scripts "$ARCHIVE"/
 ```
 
-From recuvzephyr, copy straight to the archive on recuvmonsoon (run this on recuvzephyr):
+From recuvzephyr, submit a [transfer job](transfers.md#between-recuvmonsoon-and-recuvzephyr) on recuvmonsoon that
+pulls your data straight into the archive:
 
 ```bash
-rsync -avP ~/my_tests/ identikey@recuvmonsoon.int.colorado.edu:/home/RECUVARCHIVES/identikey_2024-01_2027-12/zephyr_my_tests/
+SRC=$USER@recuvzephyr.int.colorado.edu:/home/$USER/my_tests/
+DEST=/home/RECUVARCHIVES/${USER}_2024-01_2027-12/zephyr_my_tests/
 ```
 
 ### Write a README

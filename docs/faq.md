@@ -24,8 +24,16 @@ Can't find your answer here? See [Contact & support](contact.md).
       [Contact & support](contact.md).
 
 ??? question "How do I copy files between my computer and the cluster?"
-    Use `sftp`, `scp`, or `rsync`, or a graphical program such as WinSCP, Cyberduck, or FileZilla. See
-    [Transferring files](login.md#transferring-files).
+    Use `sftp`, `scp`, or `rsync`, or a graphical program such as WinSCP, Cyberduck, or FileZilla, run on your
+    computer. See [Moving data](transfers.md#your-computer-and-the-cluster).
+
+??? question "How do I copy data between recuvmonsoon and recuvzephyr?"
+    Submit an `rsync` transfer job (one CPU) on recuvmonsoon. It needs a one-time SSH key setup. See
+    [Moving data](transfers.md#between-recuvmonsoon-and-recuvzephyr).
+
+??? question "How long will my transfer take?"
+    About **2.5 hours per TB** over the cluster's 1 Gbps network. Ask Slurm for about twice that. See
+    [How long will it take?](transfers.md#how-long-will-it-take)
 
 ??? question "How do I move files between recuvmonsoon and recuvzephyr?"
     Copy them into your backup folder, `/home/recuvbackup/identikey/`. It appears on both machines. See

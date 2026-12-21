@@ -35,6 +35,8 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.superfences:
@@ -50,6 +52,7 @@ nav:
   - Hardware specifications: specs.md
   - Logging in: login.md
   - Directories & storage: storage.md
+  - Moving data: transfers.md
   - Data archive (RECUVARCHIVES): archive.md
   - Running jobs (Slurm): slurm.md
   - Software: software.md

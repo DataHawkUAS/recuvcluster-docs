@@ -75,12 +75,13 @@ See **[Data archive](archive.md)** for what belongs there, how it's organized, a
 ## Personal backup folder: `/home/recuvbackup/identikey/`
 
 Each user has a private, password-protected folder on the recuvbackup NAS with a 250 GB quota. It is mounted on
-**both** machines, so it's also the easiest way to move files between recuvmonsoon and recuvzephyr, with no need for
-`sftp`.
+**both** machines, so it's also a handy bridge for moving a few small files between recuvmonsoon and recuvzephyr.
+To copy data in or out of it, use a Slurm transfer job (see [Moving data](transfers.md#to-and-from-your-backup-folder)).
 
 - **On recuvmonsoon or recuvzephyr:** no password needed. You're given access to your own folder automatically when you log in.
 - **On your own computer** (while on the CU network): mount the folder over Samba (SMB) and enter your folder's password.
-  Your password is stored in the hidden file `/home/identikey/.smbcredentials`.
+  Your password is stored in the hidden file `/home/identikey/.smbcredentials`. See
+  [Moving data](transfers.md#your-computer-and-your-backup-folder-smb) for Windows, macOS, and Linux instructions.
 
 !!! warning "The backup NAS keeps only one copy"
     The NAS doesn't use RAID, so if one of its disks fails, the files on it are lost. Your backup folder protects

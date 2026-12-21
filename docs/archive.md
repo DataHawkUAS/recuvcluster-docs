@@ -74,13 +74,16 @@ mkdir /home/RECUVARCHIVES/${USER}_2024-01_present     # use your own start date
     mv ~/my_dataset /home/RECUVARCHIVES/${USER}_2024-01_present/
     ```
 
-- **From recuvzephyr** (run this on recuvzephyr):
+- **From recuvzephyr:** submit a [transfer job](transfers.md#between-recuvmonsoon-and-recuvzephyr) on recuvmonsoon
+  that pulls the data straight into your archive folder:
 
     ```bash
-    rsync -avP ~/my_results/ identikey@recuvmonsoon.int.colorado.edu:/home/RECUVARCHIVES/identikey_2024-01_present/my_results/
+    SRC=$USER@recuvzephyr.int.colorado.edu:/home/$USER/my_results/
+    DEST=/home/RECUVARCHIVES/${USER}_2024-01_present/my_results/
     ```
 
-- **From your own computer:** use `rsync`, `scp`, or an SFTP program (see [Transferring files](login.md#transferring-files)).
+- **From your own computer:** use `rsync`, `scp`, or an SFTP program (see
+  [Moving data](transfers.md#your-computer-and-the-cluster)).
 
 Software environments are large and easy to rebuild. Archive the recipe instead of the environment:
 
