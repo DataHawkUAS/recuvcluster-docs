@@ -12,9 +12,9 @@ Only system admins can install software in `/opt/`. To request a new package or 
 There is no `module` system. Commonly used tools are added to your environment automatically when you log in.
 Others you run using their full path, shown in the tables below.
 
-!!! tip "Use full paths in batch scripts"
-    Some shortcuts (such as `matlab`) only work in an interactive terminal. In Slurm batch scripts, use the full
-    path to the program.
+!!! tip "Command not found in a batch script?"
+    If a program works in your terminal but your Slurm job says `command not found`, use the program's full path
+    (shown in the tables below) in your batch script.
 
 ## Installed software
 
@@ -112,10 +112,10 @@ CU's campus licenses expire in December each year. To renew, start MATLAB (`matl
 
 ### Running MATLAB in Slurm jobs
 
-In batch scripts, use the full path and run without the graphical interface:
+In batch scripts, run MATLAB without the graphical interface:
 
 ```bash
-/opt/matlab_build_R2023a/bin/matlab -batch "my_script"
+matlab -batch "my_script"
 ```
 
 ### MATLAB help
