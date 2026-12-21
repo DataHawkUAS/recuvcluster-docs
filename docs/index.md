@@ -28,6 +28,18 @@ If this documentation helped your work, or you refer to it in a paper, thesis, o
 This DOI always points to the latest version of the documentation. To cite a specific version, use the DOI listed for
 that version on the [Zenodo record](https://doi.org/10.5281/zenodo.25497525).
 
+### Acknowledgment
+
+If a venue doesn't allow citing documentation, or you'd like to credit the cluster as well, add this to your
+Acknowledgments section:
+
+> This work used the RECUV server cluster, maintained by the Research and Engineering Center for Unmanned Vehicles
+> (RECUV) at the University of Colorado Boulder (<https://doi.org/10.5281/zenodo.25497525>).
+
+!!! tip "Why it matters"
+    Every citation and acknowledgment shows that the cluster is being used. That's what helps us get funding to
+    maintain and expand it.
+
 ## The machines
 
 | Machine | Role | Use it for |
