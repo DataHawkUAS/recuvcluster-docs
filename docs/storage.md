@@ -80,6 +80,11 @@ Each user has a private, password-protected folder on the recuvbackup NAS with a
 - **On your own computer** (while on the CU network): mount the folder over Samba (SMB) and enter your folder's password.
   Your password is stored in the hidden file `/home/identikey/.smbcredentials`.
 
+!!! warning "The backup NAS keeps only one copy"
+    The NAS doesn't use RAID, so if one of its disks fails, the files on it are lost. Your backup folder protects
+    you if you lose files on recuvmonsoon or recuvzephyr, but it shouldn't be the only place you keep irreplaceable
+    data.
+
 ### Cloud access
 
 You can also reach your backup folder through MyCloud. New users receive an invite from `noreply@mycloud.com` to

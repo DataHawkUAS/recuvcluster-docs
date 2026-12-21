@@ -1,6 +1,6 @@
 # System overview
 
-The cluster has four elements connected by a 10 Gbps smart network switch (Netgear GS305E) named **gust**.
+The cluster has four elements connected by a Gigabit (1 Gbps) smart network switch (Netgear GS305E) named **gust**.
 
 | Element | Hostname | Static IP address |
 |---|---|---|
@@ -14,7 +14,7 @@ graph LR
     monsoon["recuvmonsoon<br/>compute / archive<br/>172.25.20.21"]
     zephyr["recuvzephyr<br/>test workstation<br/>172.25.20.23"]
     backup["recuvbackup<br/>backup NAS<br/>172.25.20.24"]
-    gust(("gust<br/>10 Gbps switch<br/>172.25.20.26"))
+    gust(("gust<br/>1 Gbps switch<br/>172.25.20.26"))
     cu["CU network"]
     monsoon --- gust
     zephyr --- gust
@@ -28,9 +28,9 @@ graph LR
 compute: 1 TB of memory, 128 CPU cores, and a GPU. Jobs are limited to 3 days of run time, so that
 queued jobs don't wait too long for resources.
 
-**recuvzephyr** has much more limited memory, CPU, and GPU, and is meant for test jobs only. It runs the same OS,
-software, and tools as recuvmonsoon, so use it as a test environment before submitting production jobs on
-recuvmonsoon.
+**recuvzephyr** has much more limited memory, CPU, and GPU, and is meant for test jobs only. It runs the same
+operating system and mostly the same software as recuvmonsoon (see [Software](software.md) for the differences), so
+use it as a test environment before submitting production jobs on recuvmonsoon.
 
 **recuvbackup** is set up to hold user backups of critical data.
 
