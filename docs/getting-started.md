@@ -182,6 +182,7 @@ See [Sharing the machine when it's busy](slurm.md#sharing-the-machine-when-its-b
 - [Running jobs (Slurm)](slurm.md): queues, limits, job scripts, and priority
 - [Software](software.md): what's installed and how to set up MATLAB, STAR-CCM+, and more
 - [Hardware specifications](specs.md): the machines in detail
+- [FAQ & troubleshooting](faq.md): answers to common problems
 
 ## Learn more about HPC
 

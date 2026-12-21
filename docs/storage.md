@@ -53,6 +53,8 @@ see [Contact & support](contact.md). To check your quota and current usage:
 quota -s
 ```
 
+For how to read the output, and how to check your backup folder's space, see the [FAQ](faq.md#storage).
+
 On both machines each quota has two levels:
 
 - **Soft limit:** you may go over it for up to **7 days** (the grace period).
