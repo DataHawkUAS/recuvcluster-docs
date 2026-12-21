@@ -66,11 +66,11 @@ On both machines each quota has two levels:
 
 ## Data archive: `/home/RECUVARCHIVES/`
 
-The archive uses recuvmonsoon's large storage and exists only on that machine. Every user can add to it, and can
-change or delete only what they added. Files in the archive count toward your recuvmonsoon disk quota.
+The archive is the long-term home for the labs' finished datasets, results, scripts, and documents. It exists only on
+recuvmonsoon. Everyone can read it, but only you can change or delete what you added. Files in the archive count
+toward your recuvmonsoon disk quota.
 
-!!! warning
-    Don't give other users access to your archive folders or files. This protects the archive from accidental data loss.
+See **[Data archive](archive.md)** for what belongs there, how it's organized, and how to archive your work.
 
 ## Personal backup folder: `/home/recuvbackup/identikey/`
 

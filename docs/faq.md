@@ -147,7 +147,7 @@ Can't find your answer here? See [Contact & support](contact.md).
     | What | Where |
     |---|---|
     | Working files and job output | Your home directory |
-    | Finished data to keep long-term | `/home/RECUVARCHIVES/` (recuvmonsoon) |
+    | Finished data to keep long-term | `/home/RECUVARCHIVES/` on recuvmonsoon (see [Data archive](archive.md)) |
     | Copies of critical files | Your backup folder, `/home/recuvbackup/identikey/` |
     | Data for a group project | A project folder in `/database/` (ask for one) |
     | Quick file sharing (temporary) | `/home/recuvbackup/Public/`, which is cleaned out periodically |

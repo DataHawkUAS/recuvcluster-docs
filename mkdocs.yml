@@ -50,6 +50,7 @@ nav:
   - Hardware specifications: specs.md
   - Logging in: login.md
   - Directories & storage: storage.md
+  - Data archive (RECUVARCHIVES): archive.md
   - Running jobs (Slurm): slurm.md
   - Software: software.md
   - Leaving the lab: leaving.md

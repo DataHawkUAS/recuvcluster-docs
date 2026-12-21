@@ -27,7 +27,14 @@ IdentiKey and the period you used the cluster (start and end, as year-month):
 /home/RECUVARCHIVES/<identikey>_<YYYY-MM>_<YYYY-MM>/
 ```
 
-For example, `abcd1234_2024-01_2027-12` for someone who started in January 2024 and left in December 2027.
+For example, `abcd1234_2024-01_2027-12` for someone who started in January 2024 and left in December 2027. If you
+already have a personal archive folder ending in `_present`, rename it with your end date:
+
+```bash
+mv /home/RECUVARCHIVES/${USER}_2024-01_present /home/RECUVARCHIVES/${USER}_2024-01_2027-12
+```
+
+See [Data archive](archive.md) for how the archive works.
 
 ### Option B: hand it over to a lab member
 

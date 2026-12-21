@@ -179,6 +179,7 @@ See [Sharing the machine when it's busy](slurm.md#sharing-the-machine-when-its-b
 
 - [Logging in](login.md): VPN, SSH, and connecting from your computer
 - [Directories & storage](storage.md): where to put your files, quotas, and backups
+- [Data archive](archive.md): how to archive finished work for the lab
 - [Running jobs (Slurm)](slurm.md): queues, limits, job scripts, and priority
 - [Software](software.md): what's installed and how to set up MATLAB, STAR-CCM+, and more
 - [Hardware specifications](specs.md): the machines in detail
